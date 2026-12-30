@@ -1,39 +1,50 @@
-# 🤖 Smart Sentiment & Feedback Analyzer
+# Smart Sentiment & Feedback Analyzer
 
-An end-to-end NLP web application built with **Python**, **Streamlit**, and **Hugging Face Transformers** that analyzes customer feedback in real time or in bulk via CSV uploads.
+A web app built with Python, Streamlit, and Hugging Face Transformers to analyze customer feedback—either one review at a time or in bulk using a CSV file.
 
-🔗 **Live Demo:** [Add your Hugging Face Spaces / Streamlit Cloud URL here]
+**Live App:** https://ai-feedback-analyzer-vijaya.streamlit.app/
 
----
+## What It Does
+* **Single Review Check:** Paste any feedback text to classify it as Positive, Neutral, or Negative along with a confidence score.
+* **Bulk CSV Analysis:** Upload a CSV file of customer reviews, pick the text column, and run sentiment analysis across all rows at once.
+* **Charts & Export:** Shows a quick breakdown of positive, neutral, and negative counts, displays a bar chart, and lets you download the updated CSV.
 
-## 🚀 Features
-* **Single Text Inference:** Instant sentiment classification (`Positive`, `Neutral`, `Negative`) with confidence scores.
-* **Batch CSV Processing:** Upload `.csv` datasets containing hundreds of customer reviews, dynamically select the text column, and run bulk AI inference.
-* **Interactive Analytics:** Automatically generates sentiment distribution metrics, bar charts, and downloadable annotated CSV reports.
-* **Optimized Performance:** Uses `@st.cache_resource` to cache model weights in memory and truncates input strings to prevent token-limit errors.
+## Why I Changed the Model
+When I first built this app, I used `distilbert-base-uncased-finetuned-sst-2-english`. While testing it, I noticed two issues: it only supported Positive/Negative labels (no Neutral), and it got tricked by sarcasm—for example, *"Oh great, another update that breaks the one feature I actually use"* came back as 92% Positive because of the word "great."
 
----
+I switched to `cardiffnlp/twitter-roberta-base-sentiment-latest`, which is trained on social media posts and handles sarcasm and neutral statements much better.
 
-## 🧠 Engineering Decisions & Model Selection
-During development, I evaluated two pre-trained transformer architectures on real-world edge cases:
+## Built With
+* Python
+* Streamlit
+* PyTorch & Hugging Face `transformers`
+* Pandas
 
-1. **Initial Baseline (`distilbert-base-uncased-finetuned-sst-2-english`):** 
-   * *Limitation:* Trained primarily on movie reviews with binary labels (`POSITIVE` / `NEGATIVE`). It over-indexed on positive keywords and misclassified sarcastic complaints (e.g., *"Oh great, another update that breaks the one feature I actually use"* was predicted as 92.6% Positive) while lacking a neutral class.
-2. **Production Model (`cardiffnlp/twitter-roberta-base-sentiment-latest`):** 
-   * *Improvement:* Migrated to a RoBERTa architecture trained on ~124M social media posts. It accurately captures sarcasm, understands informal phrasing, and supports 3-class classification (`Positive`, `Neutral`, `Negative`).
+## How to Run Locally
 
----
-
-## 🛠️ Tech Stack
-* **Frontend & UI:** Streamlit
-* **Deep Learning & NLP:** PyTorch, Hugging Face `transformers`
-* **Data Processing:** Pandas
-
----
-
-## 💻 Run Locally
-
-1. **Clone the repository:**
+1. Clone the repo:
    ```bash
-   git clone https://github.com[your-username]/ai-feedback-analyzer.git
+   git clone https://github.com/VijayaShiyani/ai-feedback-analyzer.git
    cd ai-feedback-analyzer
+   ```
+
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+3. Install the required libraries:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Start the app:
+   ```bash
+   streamlit run app.py
+   ```
+
+## Author
+Vijaya Shiyani  
+BCA (AI & ML Specialization)  
+GitHub: https://github.com/VijayaShiyani
